@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Result Management System</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <!-- ─── TOP NAVIGATION ─── -->
+  <nav class="nav">
+    <div class="nav-brand">
+      <!-- Logo Icon -->
+      <svg viewBox="0 0 34 34" fill="none">
+        <rect width="34" height="34" rx="8" fill="var(--gold)" opacity=".15"/>
+        <path d="M17 6L6 12v10l11 6 11-6V12L17 6z" stroke="var(--gold)" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+        <path d="M17 6v22M6 12l11 6 11-6" stroke="var(--gold)" stroke-width="1.2" fill="none"/>
+      </svg>
+      <div>
+        <h1>ResultTrack</h1>
+        <span>Student Result Management</span>
+      </div>
+    </div>
+
+    <!-- Tab Buttons -->
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-page="manage">⊞ Manage</button>
+      <button class="nav-tab"        data-page="marks">✎ Add Marks</button>
+      <button class="nav-tab"        data-page="results">☰ Results</button>
+    </div>
+  </nav>
+
+  <!-- ─── MAIN CONTENT ─── -->
+  <div class="main">
+
+    <!-- ══════════════════════════════════════
+         PAGE 1 — MANAGE (Students, Courses, Sections)
+         ══════════════════════════════════════ -->
+    <div id="page-manage" class="page active">
+
+      <!-- Add Student Card -->
+      <div class="card">
+        <div class="section-header">
+          <h2>Add Student</h2>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inp-sname">Student Name</label>
+            <input type="text" id="inp-sname" placeholder="e.g. Arjun Mehta"/>
+          </div>
+          <div class="form-group">
+            <label for="inp-sid">Student ID</label>
+            <input type="text" id="inp-sid" placeholder="e.g. STU-1001"/>
+          </div>
+          <div class="form-group">
+            <label for="sel-section">Section</label>
+            <select id="sel-section">
+              <option value="">— Select Section —</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-gold" id="btn-add-student">+ Add Student</button>
+        <div class="tags-wrap" id="student-tags"></div>
+      </div>
+
+      <!-- Add Course Card -->
+      <div class="card">
+        <div class="section-header">
+          <h2>Add Course / Subject</h2>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inp-cname">Course Name</label>
+            <input type="text" id="inp-cname" placeholder="e.g. Mathematics"/>
+          </div>
+          <div class="form-group">
+            <label for="inp-cfull">Full Marks</label>
+            <input type="number" id="inp-cfull" placeholder="100" min="1"/>
+          </div>
+        </div>
+        <button class="btn btn-gold" id="btn-add-course">+ Add Course</button>
+        <div class="tags-wrap" id="course-tags"></div>
+      </div>
+
+      <!-- Add Section Card -->
+      <div class="card">
+        <div class="section-header">
+          <h2>Add Section</h2>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inp-secname">Section Name</label>
+            <input type="text" id="inp-secname" placeholder="e.g. Section A"/>
+          </div>
+        </div>
+        <button class="btn btn-gold" id="btn-add-section">+ Add Section</button>
+        <div class="tags-wrap" id="section-tags"></div>
+      </div>
+
+      <!-- Clear All Data Card -->
+      <div class="card" style="margin-top: 40px;">
+        <div class="section-header">
+          <h2>⚠️ Danger Zone</h2>
+        </div>
+        <p style="color: var(--text3); margin-bottom: 12px; font-size: 0.85rem;">
+          Clear all data and reset to defaults. This action cannot be undone.
+        </p>
+        <button class="btn btn-danger" id="btn-clear-all">🗑️ Clear All Data</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         PAGE 2 — ADD MARKS
+         ══════════════════════════════════════ -->
+    <div id="page-marks" class="page">
+      <div class="card">
+        <div class="section-header">
+          <h2>Enter Student Marks</h2>
+        </div>
+        <div class="form-row" style="margin-bottom: 20px;">
+          <div class="form-group">
+            <label for="sel-student-marks">Select Student</label>
+            <select id="sel-student-marks">
+              <option value="">— Select Student —</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Marks table injected by JS -->
+        <div id="marks-table">
+          <div class="empty">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="6" y="6" width="36" height="36" rx="4"/>
+              <path d="M6 16h36M16 6v40"/>
+            </svg>
+            <p>Select a student to enter marks</p>
+          </div>
+        </div>
+
+        <!-- Save button (hidden until student is selected) -->
+        <div id="marks-actions" style="margin-top: 18px; display: none;">
+          <button class="btn btn-gold btn-full" id="btn-save-marks">💾 Save Marks</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         PAGE 3 — RESULTS
+         ══════════════════════════════════════ -->
+    <div id="page-results" class="page">
+
+      <!-- Search Bar -->
+      <div class="card card-sm" style="margin-bottom: 20px;">
+        <div class="search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input type="text" id="search-inp" placeholder="Search by name, ID, or section…"/>
+        </div>
+      </div>
+
+      <!-- Result cards injected by JS -->
+      <div id="results-container">
+        <div class="empty">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="24" cy="24" r="16"/>
+            <path d="M24 14v10l7 4"/>
+          </svg>
+          <p>No results yet. Add students and marks first.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+
+  <!-- ─── TOAST NOTIFICATION ─── -->
+  <div class="toast" id="toast">
+    <div class="toast-dot"></div>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
